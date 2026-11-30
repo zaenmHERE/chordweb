@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101116">
+<title>Chord — Music for your moments</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#101116;--panel:#181a22;--panel2:#20232d;--line:#ffffff12;--text:#f5f5f7;--muted:#9295a3;--accent:#b9a2ff;--accent2:#8e78df;--shadow:0 18px 60px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#39305255,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh;padding-bottom:104px}.sidebar{position:fixed;inset:0 auto 0 0;width:238px;padding:28px 18px;border-right:1px solid var(--line);background:#101116d9;backdrop-filter:blur(24px);z-index:5}.brand{display:flex;align-items:center;gap:11px;font:800 21px Manrope;margin:0 0 38px 8px;letter-spacing:-.8px}.brandmark{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#d3c3ff,#8068d4);display:grid;place-items:center;color:#171322;font-size:18px}.nav-label{font-size:10px;color:#777b89;font-weight:800;letter-spacing:1.7px;margin:24px 10px 10px}.nav button{display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;border-radius:12px;background:transparent;color:var(--muted);text-align:left;font-weight:600;margin:3px 0}.nav button:hover,.nav button.active{background:#b9a2ff18;color:var(--text)}.nav button.active{box-shadow:inset 2px 0 var(--accent)}.ico{width:19px;text-align:center;font-size:17px}.side-note{position:absolute;bottom:22px;left:20px;right:20px;color:#777b89;font-size:11px;line-height:1.6}.main{grid-column:2;max-width:1500px;width:100%;margin:auto;padding:28px 42px 40px}.topbar{display:flex;align-items:center;gap:18px;margin-bottom:34px}.search{height:46px;max-width:520px;flex:1;display:flex;align-items:center;gap:11px;padding:0 15px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--muted)}.search input{border:0;outline:0;background:transparent;color:var(--text);width:100%;font-size:14px}.top-actions{margin-left:auto;display:flex;gap:10px}.icon-btn{width:42px;height:42px;border-radius:13px;background:var(--panel);border:1px solid var(--line);color:#c7c5d0}.icon-btn:hover{background:var(--panel2)}.page{display:none}.page.active{display:block}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-weight:800;margin-bottom:10px}.hero{position:relative;overflow:hidden;border:1px solid #ffffff16;border-radius:25px;padding:35px 38px;min-height:230px;background:linear-gradient(110deg,#29233a 0%,#242035 48%,#171a25 100%);display:flex;align-items:center;margin-bottom:34px}.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:9%;top:-145px;background:radial-gradient(circle at 35% 35%,#d2c1ff88,#8c6de333 45%,transparent 70%);filter:blur(5px)}.hero-copy{position:relative;z-index:1;max-width:520px}.hero h1{font:800 clamp(28px,4vw,44px)/1.08 Manrope;letter-spacing:-1.8px;margin:0 0 12px}.hero p{color:#c2bdce;max-width:420px;font-size:14px;line-height:1.65;margin:0 0 20px}.primary{background:var(--accent);color:#211a31;padding:12px 18px;border-radius:12px;font-weight:800}.primary:hover{background:#d0c0ff}.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 16px}.section-head h2{font:800 21px Manrope;letter-spacing:-.5px;margin:0}.section-head span{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.album{min-width:0;cursor:pointer}.cover{aspect-ratio:1;border-radius:17px;background:linear-gradient(135deg,#4a3c66,#232c3b);display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:var(--shadow)}.cover img{width:100%;height:100%;object-fit:cover}.cover .cover-symbol{font-size:38px;color:#ffffffb8}.cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0005)}.album:hover .cover{transform:translateY(-3px);transition:.2s}.album h3{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:10px 0 4px}.album p{font-size:11px;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-list{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#ffffff04}.track{display:grid;grid-template-columns:34px 42px minmax(0,1fr) 54px 38px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.track:last-child{border:0}.track:hover{background:#ffffff08}.track-num{color:var(--muted);font-size:12px;text-align:center}.thumb{width:42px;height:42px;border-radius:9px;background:linear-gradient(135deg,#7763a6,#32445b);display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.track-meta{min-width:0}.track-meta strong{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-meta small{font-size:11px;color:var(--muted)}.duration{font-size:11px;color:var(--muted)}.track button{background:transparent;color:var(--muted);padding:7px}.empty{padding:36px 20px;text-align:center;color:var(--muted);font-size:13px}.library-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.subtle{background:var(--panel);border:1px solid var(--line);padding:11px 15px;border-radius:11px;color:#d8d6df;font-weight:600;font-size:12px}.subtle:hover{background:var(--panel2)}.player{position:fixed;z-index:10;left:0;right:0;bottom:0;min-height:86px;background:#171820eF;border-top:1px solid #ffffff19;backdrop-filter:blur(28px);display:grid;grid-template-columns:minmax(180px,1fr) minmax(230px,1.4fr) minmax(180px,1fr);align-items:center;padding:12px 25px;gap:20px}.now{display:flex;align-items:center;gap:12px;min-width:0}.now .thumb{width:52px;height:52px;flex-shrink:0}.now strong{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now small{font-size:11px;color:var(--muted)}.like{background:transparent;color:var(--muted);font-size:17px}.controls{display:flex;flex-direction:column;align-items:center;gap:8px}.control-row{display:flex;align-items:center;gap:23px}.control-row button{background:transparent;color:#c8c5d0;font-size:17px}.control-row .play{width:35px;height:35px;border-radius:50%;background:#f3efff;color:#171321;font-size:15px}.progress{width:100%;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px}.progress input{width:100%;accent-color:var(--accent);height:3px}.volume{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--muted)}.volume input{width:95px;accent-color:var(--accent)}.mobile-nav{display:none}.modal{position:fixed;inset:0;background:#0009;z-index:30;display:none;place-items:center;padding:20px}.modal.open{display:grid}.modal-card{width:min(440px,100%);background:#1c1d27;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.modal-card h2{font:800 20px Manrope;margin:0 0 8px}.modal-card p{font-size:13px;color:var(--muted);line-height:1.5}.modal-card input{width:100%;padding:13px;border-radius:10px;background:#101116;border:1px solid var(--line);color:white;outline:none;margin:10px 0}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}.lyrics-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:260px;white-space:pre-wrap;line-height:2;color:#c7c4d0}.lyrics-box .current{color:var(--accent);font-weight:800}.toast{position:fixed;z-index:50;bottom:110px;left:50%;transform:translateX(-50%);background:#eee9ff;color:#211a31;padding:10px 16px;border-radius:12px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.main{padding:25px 28px}.sidebar{width:210px}.app{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:760px){.app{display:block;padding-bottom:150px}.sidebar{display:none}.main{padding:18px 16px 30px}.topbar{margin-bottom:22px}.hero{padding:27px 23px;min-height:220px}.hero:after{right:-20%;opacity:.6}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.section-head h2{font-size:18px}.track{grid-template-columns:25px 40px minmax(0,1fr) 34px;gap:8px;padding:9px}.track .duration{display:none}.player{bottom:62px;min-height:78px;padding:9px 12px;grid-template-columns:minmax(0,1fr) auto;gap:8px}.controls{grid-column:2;grid-row:1}.controls .progress{display:none}.control-row{gap:13px}.control-row button:nth-child(1),.control-row button:nth-child(4){display:none}.control-row .play{width:38px;height:38px}.volume{display:none}.now .thumb{width:44px;height:44px}.mobile-nav{display:flex;position:fixed;z-index:11;bottom:0;left:0;right:0;height:64px;background:#171820f5;border-top:1px solid var(--line);backdrop-filter:blur(20px);justify-content:space-around;align-items:center}.mobile-nav button{background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}.mobile-nav button.active{color:var(--accent)}.mobile-nav b{font-size:18px;font-weight:400}.top-actions .icon-btn{width:39px;height:39px}.search{height:42px}.hero h1{font-size:30px}.side-note{display:none}}
+@media(min-width:761px){.mobile-nav{display:none}}
+
+/* SVG navigation + refined motion */
+.nav button,.mobile-nav button{position:relative;isolation:isolate;transition:color .28s ease,background .28s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
+.nav button::after{content:"";position:absolute;inset:5px auto 5px 0;width:3px;border-radius:5px;background:var(--accent);transform:scaleY(0);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.nav button.active::after{transform:scaleY(1)}
+.nav-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke-width .25s ease}
+.nav button:hover .nav-icon,.mobile-nav button:hover .nav-icon{transform:translateY(-2px) scale(1.08)}
+.nav button.active .nav-icon,.mobile-nav button.active .nav-icon{transform:scale(1.08);stroke-width:2}
+.nav button:active,.mobile-nav button:active{transform:scale(.96)}
+.mobile-nav button{min-width:52px;padding:7px 8px;border-radius:12px}
+.mobile-nav button.active{background:#b9a2ff16}
+.mobile-nav .nav-icon{width:21px;height:21px}
+.mobile-nav span{font-size:10px;font-weight:700;letter-spacing:.1px}
+.page.active{animation:pageIn .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.nav button span{transition:transform .25s ease}
+.nav button:hover span{transform:translateX(2px)}
+.source-note{align-self:center;color:var(--muted);font-size:11px}
+.search-subhead{margin-top:22px}
+.track.remote-track{cursor:pointer}
+.track.remote-track .track-num{color:var(--accent)}
+.track.remote-track .thumb{position:relative}
+.track.remote-track .thumb img{display:block}
+.track.remote-track .duration{white-space:nowrap}
+.track.remote-track .row-play{color:var(--accent)}
+.track.remote-track:hover .row-play{transform:scale(1.12)}
+.track .row-play{transition:transform .2s ease,color .2s ease}
+#streamStatus{font-size:11px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.nav button,.mobile-nav button,.nav-icon,.page.active,.track .row-play{animation:none!important;transition:none!important}}
+
+
+/* Chord visual refresh: Spotify-inspired layout, original branding and SVG-first controls */
+:root{
+  --bg:#101114;--panel:#191b20;--panel2:#24272e;--line:#ffffff12;
+  --text:#f5f6f8;--muted:#a0a4ad;--accent:#dfe3e8;--accent2:#aeb4be;
+  --shadow:0 18px 55px #0005;--surface:#15171b;--hero-a:#292e37;--hero-b:#171a20;
+  --nav-active:#ffffff12;--player-bg:rgba(20,22,26,.94);--control:#e7e9ed;
+}
+body.light{
+  color-scheme:light;
+  --bg:#f2f7ff;--panel:#ffffff;--panel2:#e7f0ff;--line:#17365d18;
+  --text:#13243b;--muted:#63758d;--accent:#1769e8;--accent2:#0c55c7;
+  --shadow:0 18px 50px #1e4f8914;--surface:#eaf2ff;--hero-a:#dceaff;--hero-b:#f7fbff;
+  --nav-active:#1769e814;--player-bg:rgba(255,255,255,.94);--control:#18365c;
+}
+body{background:radial-gradient(ellipse at 76% -15%,#68758b20,transparent 38%),var(--bg);transition:background-color .35s,color .35s}
+body.light{background:radial-gradient(ellipse at 75% -10%,#a9ccff66,transparent 42%),var(--bg)}
+.sidebar{background:color-mix(in srgb,var(--bg) 91%,transparent);border-color:var(--line);transition:background .35s,border-color .35s}
+.brand{font-size:23px;letter-spacing:-1.1px}
+.brandmark{background:linear-gradient(145deg,#3988ff,#155bd4);color:#fff;border-radius:11px;box-shadow:0 8px 22px #1769e833}
+.brandmark svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-label{color:var(--muted);opacity:.72}
+.nav button{border-radius:11px;padding:13px 14px;transition:background .24s ease,color .24s ease,transform .24s cubic-bezier(.2,.8,.2,1)}
+.nav button:hover{transform:translateX(3px);background:var(--nav-active);color:var(--text)}
+.nav button.active{background:var(--nav-active);color:var(--text);box-shadow:inset 3px 0 var(--accent)}
+.nav-icon,.ui-icon{width:20px;height:20px;display:block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button.active .nav-icon{color:var(--accent)}
+.main{padding-top:30px}
+.search{background:var(--panel);border:1px solid var(--line);border-radius:999px;height:48px;padding:0 18px;transition:border-color .25s,box-shadow .25s,background .35s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
+.search input{color:var(--text)}
+.search .ui-icon{width:18px;height:18px}
+.icon-btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:50%;transition:transform .25s,background .25s,border-color .25s}
+.icon-btn:hover{transform:translateY(-2px);background:var(--panel2);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.icon-btn:active,.primary:active,.subtle:active{transform:scale(.96)}
+.hero{min-height:280px;padding:42px;border-radius:25px;border:1px solid var(--line);background:linear-gradient(115deg,var(--hero-a),var(--hero-b));box-shadow:var(--shadow);transition:background .35s,border-color .35s}
+.hero:after{width:380px;height:380px;right:4%;top:-150px;background:radial-gradient(circle at 35% 35%,#7caeff66,#3d7dd322 48%,transparent 70%);animation:heroFloat 9s ease-in-out infinite alternate}
+body:not(.light) .hero:after{background:radial-gradient(circle at 35% 35%,#8e9cb333,#58647718 48%,transparent 70%)}
+.hero h1{font-size:clamp(34px,4.6vw,54px);letter-spacing:-2.4px}
+.hero p{color:var(--muted);font-size:15px}
+.eyebrow{color:var(--accent);letter-spacing:1.8px}
+.primary{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;border-radius:999px;padding:13px 21px;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 20%,transparent);transition:transform .25s,filter .25s,box-shadow .25s}
+body:not(.light) .primary{color:#17191e;background:#e5e8ed}
+.primary:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 12px 26px color-mix(in srgb,var(--accent) 25%,transparent)}
+.primary .ui-icon,.subtle .ui-icon{width:17px;height:17px}
+.section-head h2{letter-spacing:-.7px}
+.grid{gap:19px}
+.album{padding:9px;border-radius:15px;transition:background .28s,transform .28s}
+.album:hover{background:var(--panel);transform:translateY(-4px)}
+.cover{border-radius:12px;background:linear-gradient(135deg,#7daeff,#244f91);box-shadow:0 8px 25px #0002}
+.cover img,.thumb img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.album:hover .cover img{transform:scale(1.045)}
+.cover:after{display:none}
+.track-list{background:var(--panel);border-color:var(--line);border-radius:15px;transition:background .35s,border-color .35s}
+.track{padding:11px 14px;transition:background .22s ease,transform .22s ease}
+.track:hover{background:var(--panel2)}
+.track .thumb{border-radius:8px;background:var(--surface)}
+.track .row-play{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--text);transition:background .22s,transform .22s,color .22s}
+.track .row-play:hover{background:var(--accent);color:#fff;transform:scale(1.08)}
+.track .row-play .ui-icon{width:16px;height:16px;fill:currentColor;stroke:none}
+.track-meta strong{font-size:13px}
+.subtle{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--text);transition:transform .22s,background .22s,border-color .22s}
+.subtle:hover{background:var(--panel2);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.player{background:var(--player-bg);border-color:var(--line);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 -10px 38px #0000000d;transition:background .35s,border-color .35s}
+.control-row{gap:23px}
+.control-row button{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--muted);transition:color .2s,background .2s,transform .2s}
+.control-row button:hover{color:var(--text);background:var(--panel2);transform:scale(1.08)}
+.control-row button .ui-icon{width:18px;height:18px}
+.control-row button.is-active{color:var(--accent)}
+.control-row .play{width:42px;height:42px;background:var(--control);color:var(--bg);transition:transform .22s,background .22s}
+.control-row .play:hover{transform:scale(1.08);background:var(--accent)}
+.control-row .play .ui-icon{width:18px;height:18px;fill:currentColor;stroke:none}
+.like{display:grid;place-items:center;background:transparent;color:var(--muted);transition:transform .2s,color .2s}
+.like .ui-icon{width:19px;height:19px}
+.like:hover,.like.is-liked{color:var(--accent);transform:scale(1.12)}
+.like.is-liked .ui-icon{fill:currentColor}
+.progress input,.volume input{accent-color:var(--accent);cursor:pointer}
+.mobile-nav{background:var(--player-bg);border-color:var(--line);backdrop-filter:blur(24px);transition:background .35s}
+.mobile-nav button{font-size:10px;transition:color .2s,transform .2s}
+.mobile-nav button .nav-icon{width:20px;height:20px}
+.mobile-nav button.active{color:var(--accent);transform:translateY(-2px)}
+.modal-card{background:var(--panel);color:var(--text);border-color:var(--line);border-radius:20px;animation:modalIn .28s cubic-bezier(.2,.8,.2,1)}
+.modal-card input{background:var(--bg);color:var(--text);border-color:var(--line)}
+.lyrics-box{background:var(--panel);border-color:var(--line);color:var(--text)}
+.toast{background:var(--text);color:var(--bg);box-shadow:var(--shadow)}
+.music-placeholder{width:25px;height:25px;color:var(--muted);fill:none;stroke:currentColor;stroke-width:1.7}
+.page.active{animation:pageIn .38s cubic-bezier(.2,.8,.2,1) both}
+.track{animation:rowIn .32s ease both}
+.track:nth-child(2){animation-delay:.025s}.track:nth-child(3){animation-delay:.05s}.track:nth-child(4){animation-delay:.075s}
+button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:3px}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes heroFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(12px,12px,0) scale(1.04)}}
+@media(max-width:760px){
+  .main{padding:16px 15px 24px}
+  .hero{min-height:245px;padding:28px 23px;border-radius:21px}
+  .hero h1{font-size:35px}
+  .player{bottom:62px;min-height:80px;padding:9px 13px}
+  .control-row{gap:9px}
+  .control-row button{width:31px;height:31px}
+  .control-row .play{width:39px;height:39px}
+  .mobile-nav{height:64px;padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brandmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 5v16.2a5.2 5.2 0 1 1-2-4.1V9l11-2.5v11.7a5.2 5.2 0 1 1-2-4.1V3.8L18 5Z"/></svg></span> chord<span style="color:var(--accent)">.</span></div>
+  <div class="nav-label">MENU</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></button>
+    <button data-page="search"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Jelajahi</span></button>
+    <button data-page="library"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 6h8M8 10h8"/></svg><span>Library</span></button>
+    <button data-page="playlists"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10"/><path d="M17 14v7l5-3.5z"/></svg><span>Playlist</span></button>
+    <button data-page="lyrics"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h12M4 14h16M4 18h9"/></svg><span>Lirik</span></button>
+  </nav>
+  <div class="nav-label">KOLEKSI</div>
+  <nav class="nav"><button data-page="favorites"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span>Disukai</span></button></nav>
+  <div class="side-note">CHORD WEB PLAYER<br>Musikmu, ruangmu.<br><span style="opacity:.65">Online music experience</span></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <label class="search"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearch" placeholder="Cari lagu atau artis..." autocomplete="off"></label>
+    <div class="top-actions"><button class="icon-btn" id="themeBtn" title="Ganti tema" aria-label="Ganti tema"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z"/></svg></button></div>
+  </header>
+  <section class="page active" id="page-home">
+    <div class="hero"><div class="hero-copy"><div class="eyebrow">YOUR PERSONAL SOUNDTRACK</div><h1>Find your own<br>kind of rhythm.</h1><p>Semua musik yang kamu suka, tersusun rapi dalam satu ruang yang terasa milikmu.</p><button class="primary" id="browseBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg> Jelajahi musik</button></div></div>
+    <div class="section-head"><h2>Baru ditambahkan</h2><span id="homeCount">0 lagu</span></div><div class="grid" id="recentGrid"></div>
+    <div class="section-head"><h2>Koleksi kamu</h2><span>Lagu yang kamu simpan</span></div><div class="track-list" id="homeTracks"></div>
+  </section>
+  <section class="page" id="page-search"><div class="eyebrow">DISCOVER MUSIC</div><div class="section-head"><h2>Jelajahi musik</h2><span>Streaming online</span></div><div class="library-tools"><span class="source-note">Cari dan putar musik secara online.</span></div><div class="section-head search-subhead"><h2>Hasil pencarian</h2><span id="streamStatus">Ketik untuk mencari lagu</span></div><div class="track-list" id="streamTracks"><div class="empty">Cari lagu untuk menemukan musik online.</div></div></section>
+  <section class="page" id="page-library"><div class="eyebrow">YOUR COLLECTION</div><div class="section-head"><h2>Library</h2><span id="libraryCount">0 lagu</span></div><div class="library-tools"><button class="subtle" id="sortBtn">Urutkan: terbaru</button></div><div class="track-list" id="libraryTracks"></div></section>
+  <section class="page" id="page-playlists"><div class="eyebrow">MADE BY YOU</div><div class="section-head"><h2>Playlist</h2><button class="subtle" id="newPlaylist"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Playlist baru</button></div><div class="grid" id="playlistGrid"></div><div id="playlistDetail"></div></section>
+  <section class="page" id="page-favorites"><div class="eyebrow">YOUR FAVORITES</div><div class="section-head"><h2>Lagu disukai</h2><span id="favCount">0 lagu</span></div><div class="track-list" id="favoriteTracks"></div></section>
+  <section class="page" id="page-lyrics"><div class="eyebrow">WORDS BEHIND THE MUSIC</div><div class="section-head"><h2>Lirik lagu</h2><span id="lyricsTrackName">Belum ada lagu diputar</span></div><div class="lyrics-box" id="lyricsBox">Putar lagu online, lalu cari liriknya di sini.</div><div class="library-tools"><button class="subtle" id="fetchLyrics">Cari lirik dari LRCLIB</button></div></section>
+</main>
+</div>
+<nav class="mobile-nav">
+<button class="active" data-page="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+<button data-page="search"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Cari</span></button>
+<button data-page="library"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 6h8M8 10h8"/></svg><span>Library</span></button>
+<button data-page="playlists"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10"/><path d="M17 14v7l5-3.5z"/></svg><span>Playlist</span></button>
+<button data-page="favorites"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span>Disukai</span></button>
+</nav>
+<div class="player">
+  <div class="now"><div class="thumb" id="nowArt"><svg class="ui-icon music-placeholder" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><div style="min-width:0"><strong id="nowTitle">Belum ada lagu diputar</strong><small id="nowArtist">Cari lagu online</small></div><button class="like" id="likeBtn" title="Sukai lagu" aria-label="Sukai lagu"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></button></div>
+  <div class="controls"><div class="control-row"><button id="shuffleBtn" title="Acak" aria-label="Acak"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20l5-5m7-7 5-5M4 4l5 5m7 6 5 5m-5-5h5v5"/></svg></button><button id="prevBtn" title="Sebelumnya" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="play" id="playBtn" title="Putar" aria-label="Putar"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M7 4.8v14.4L19 12z"/></svg></button><button id="nextBtn" title="Berikutnya" aria-label="Berikutnya"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button id="repeatBtn" title="Ulangi" aria-label="Ulangi"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button></div><div class="progress"><span id="currentTime">0:00</span><input type="range" id="seek" min="0" max="100" value="0"><span id="totalTime">0:00</span></div></div>
+  <div class="volume"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg><input type="range" id="volume" min="0" max="1" step=".01" value=".8"></div>
+</div>
+<div class="modal" id="modal"><div class="modal-card"><h2 id="modalTitle">Buat playlist</h2><p id="modalText">Beri nama playlist kamu.</p><input id="modalInput" placeholder="Nama playlist"><div class="modal-actions"><button class="subtle" id="modalCancel">Batal</button><button class="primary" id="modalSave">Simpan</button></div></div></div>
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="metadata"></audio>
+<script>
+
+function svgIcon(name, cls='ui-icon'){
+  const paths={
+    music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    play:'<path d="M7 4.8v14.4L19 12z"/>',
+    pause:'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>',
+    heart:'<path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/>',
+    grid:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'
+  };
+  return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name]||paths.music}</svg>`;
+}
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const audio=$('#audio');
+let tracks=[],current=-1,currentTrack=null,playlists=[],activePlaylist=null,sortNewest=true,repeat=false,shuffle=false,lyricsText='',remoteResults=[],remoteQueue=[],remoteIndex=-1,searchTimer=null,searchRequest=0;
+const DB='chord-web-v1';
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function save(){try{localStorage.setItem(DB,JSON.stringify({tracks:tracks.map(({id,name,artist,duration,favorite,added,plays,cover,remote,videoId})=>({id,name,artist,duration,favorite,added,plays,cover,remote,videoId})),playlists}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(DB)||'{}');playlists=d.playlists||[];return d.tracks||[]}catch(e){return []}}
+tracks=load().filter(t=>t.remote||t.videoId); // Hanya simpan lagu dari streaming online.
+function fmt(s){if(!Number.isFinite(s))return'0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function art(t){return t.cover?`<img src="${escapeHTML(t.cover)}" alt="">`:svgIcon('music','ui-icon music-placeholder')}
+function trackRow(t,i){return `<div class="track" data-id="${t.id}"><div class="track-num">${i+1}</div><div class="thumb">${art(t)}</div><div class="track-meta"><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.artist)}</small></div><span class="duration">${fmt(t.duration)}</span><button class="row-play" title="Putar" aria-label="Putar">${svgIcon("play")}</button></div>`}
+function bindRows(root){$(root).querySelectorAll('.track').forEach(el=>{el.addEventListener('click',()=>{const t=tracks.find(x=>x.id===el.dataset.id);if(t)play(t.id)});});}
+function bindRemoteRows(){ $$('#streamTracks .remote-track').forEach(el=>el.addEventListener('click',()=>startRemoteQueue(Number(el.dataset.index)))); }
+function render(){const recent=[...tracks].sort((a,b)=>b.added-a.added);$('#homeCount').textContent=tracks.length+' lagu';$('#libraryCount').textContent=tracks.length+' lagu';$('#favCount').textContent=tracks.filter(t=>t.favorite).length+' lagu';
+$('#recentGrid').innerHTML=recent.slice(0,5).map(t=>`<div class="album" data-id="${t.id}"><div class="cover">${art(t)}</div><h3>${escapeHTML(t.name)}</h3><p>${escapeHTML(t.artist)}</p></div>`).join('')||'<div class="empty">Belum ada lagu tersimpan. Jelajahi musik lalu tekan tombol suka untuk menyimpannya.</div>';
+$('#homeTracks').innerHTML=recent.slice(0,5).map(trackRow).join('')||'<div class="empty">Lagu yang kamu simpan akan muncul di sini.</div>';
+const ordered=sortNewest?recent:[...tracks].sort((a,b)=>a.name.localeCompare(b.name));
+$('#libraryTracks').innerHTML=ordered.map(trackRow).join('')||'<div class="empty">Library masih kosong. Simpan lagu dari hasil streaming untuk menemukannya di sini.</div>';
+$('#favoriteTracks').innerHTML=tracks.filter(t=>t.favorite).map(trackRow).join('')||'<div class="empty">Belum ada lagu yang disukai. Tekan tombol suka saat lagu diputar.</div>';
+renderPlaylists();['#homeTracks','#libraryTracks','#favoriteTracks'].forEach(bindRows);
+$('#recentGrid').querySelectorAll('.album').forEach(el=>el.onclick=()=>play(el.dataset.id));
+}
+function renderPlaylists(){const g=$('#playlistGrid');g.innerHTML=playlists.map(p=>`<div class="album" data-pid="${p.id}"><div class="cover"><svg class="ui-icon music-placeholder" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></div><h3>${escapeHTML(p.name)}</h3><p>${p.ids.length} lagu</p></div>`).join('')||'<div class="empty">Buat playlist untuk mengelompokkan lagu favoritmu.</div>';g.querySelectorAll('.album').forEach(el=>el.onclick=()=>showPlaylist(el.dataset.pid))}
+function showPage(name){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='search')$('#globalSearch').focus()}
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('#browseBtn').onclick=()=>showPage('search');
+function updateNowPlaying(t,album='Chord Web'){currentTrack=t;$('#nowTitle').textContent=t.name||t.title||'Unknown track';$('#nowArtist').textContent=t.artist||t.uploader||'Unknown artist';$('#nowArt').innerHTML=t.cover?`<img src="${escapeHTML(t.cover)}" alt="">`:'<svg class="ui-icon music-placeholder" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';$('#likeBtn').innerHTML=svgIcon('heart');$('#likeBtn').classList.toggle('is-liked',!!t.favorite);$('#lyricsTrackName').textContent=(t.name||t.title)+' — '+(t.artist||t.uploader||'');$('#lyricsBox').textContent='Tekan “Cari lirik dari LRCLIB” untuk mencari lirik lagu ini.';lyricsText='';if('mediaSession'in navigator&&'MediaMetadata'in window){navigator.mediaSession.metadata=new MediaMetadata({title:t.name||t.title||'Unknown track',artist:t.artist||t.uploader||'Unknown artist',album,artwork:t.cover?[{src:t.cover,sizes:'512x512',type:'image/jpeg'}]:[]});navigator.mediaSession.setActionHandler('play',()=>audio.play());navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('previoustrack',prev);navigator.mediaSession.setActionHandler('nexttrack',next)}}
+function play(id){const index=tracks.findIndex(t=>t.id===id);if(index<0)return;const queue=tracks.filter(t=>t.remote||t.videoId).map(t=>({videoId:t.videoId||t.id,name:t.name,artist:t.artist,duration:t.duration,cover:t.cover,id:t.id,favorite:t.favorite}));const queueIndex=queue.findIndex(t=>t.id===id);if(queueIndex<0)return;remoteQueue=queue;remoteIndex=queueIndex;playRemoteAt(queueIndex)}
+async function startRemoteQueue(index){if(index<0||index>=remoteResults.length)return;remoteQueue=remoteResults.slice();remoteIndex=index;await playRemoteAt(index)}
+async function playRemoteAt(index){const t=remoteQueue[index];if(!t)return;remoteIndex=index;current=-1;currentTrack=t;updateNowPlaying(t,'Streaming online');$('#playBtn').innerHTML=svgIcon('pause');toast('Menyiapkan streaming...');try{const response=await fetch('/api/stream/'+encodeURIComponent(t.videoId));const data=await response.json();if(!response.ok)throw new Error(data.error||'Stream tidak tersedia');t.name=data.title||t.name;t.artist=data.artist||t.artist;t.duration=data.duration||t.duration;t.cover=data.thumbnail||t.cover;currentTrack=t;updateNowPlaying(t,'Streaming online');audio.src=data.audioUrl;audio.load();await audio.play();toast('Memutar dari '+data.source)}catch(err){audio.pause();toast('Streaming gagal: '+(err.message||'sumber tidak tersedia'));$('#streamStatus').textContent='Sumber gagal. Coba cari lagi beberapa saat.'}}
+function next(){if(remoteQueue.length&&remoteIndex>=0){if(remoteIndex+1<remoteQueue.length)playRemoteAt(remoteIndex+1);else if(repeat)playRemoteAt(0)}}
+function prev(){if(remoteQueue.length&&remoteIndex>=0){if(audio.currentTime>3){audio.currentTime=0;return}playRemoteAt(Math.max(0,remoteIndex-1));return}if(audio.currentTime>3)audio.currentTime=0}
+function toggle(){if(!audio.src){toast('Cari dan putar lagu dari Jelajahi');return}if(audio.paused)audio.play().catch(()=>toast('Playback tidak dapat dilanjutkan'));else audio.pause()}
+$('#playBtn').onclick=toggle;$('#nextBtn').onclick=next;$('#prevBtn').onclick=prev;$('#shuffleBtn').onclick=()=>{shuffle=!shuffle;$('#shuffleBtn').classList.toggle('is-active',shuffle);toast(shuffle?'Mode acak aktif':'Mode acak nonaktif')};$('#repeatBtn').onclick=()=>{repeat=!repeat;audio.loop=repeat;$('#repeatBtn').classList.toggle('is-active',repeat)};
+audio.onplay=()=>$('#playBtn').innerHTML=svgIcon('pause');audio.onpause=()=>$('#playBtn').innerHTML=svgIcon('play');audio.onended=()=>{if(remoteQueue.length&&remoteIndex>=0){if(remoteIndex+1<remoteQueue.length||repeat)next()}else if(!repeat)next()};audio.ontimeupdate=()=>{if(audio.duration){$('#seek').value=audio.currentTime/audio.duration*100;$('#currentTime').textContent=fmt(audio.currentTime);$('#totalTime').textContent=fmt(audio.duration)}};audio.onloadedmetadata=()=>{if(current>=0)tracks[current].duration=audio.duration;render()};$('#seek').oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*e.target.value/100};$('#volume').oninput=e=>audio.volume=+e.target.value;
+$('#likeBtn').onclick=()=>{if(!currentTrack)return;currentTrack.favorite=!currentTrack.favorite;let local=tracks.find(t=>t.id===currentTrack.id||((t.videoId||t.id)===(currentTrack.videoId||currentTrack.id)));if(!local&&currentTrack.videoId){local={id:currentTrack.videoId,videoId:currentTrack.videoId,name:currentTrack.name,artist:currentTrack.artist,duration:currentTrack.duration||0,favorite:currentTrack.favorite,added:Date.now(),plays:0,cover:currentTrack.cover||null,remote:true};tracks.unshift(local);currentTrack.id=local.id}else if(local)local.favorite=currentTrack.favorite;$('#likeBtn').innerHTML=svgIcon('heart');$('#likeBtn').classList.toggle('is-liked',!!currentTrack.favorite);save();render()};
+async function searchRemote(query){const response=await fetch('/api/search?'+new URLSearchParams({q:query}));const data=await response.json();if(!response.ok)throw new Error(data.error||'Pencarian gagal');return Array.isArray(data.results)?data.results:[]}
+function renderRemoteResults(items){remoteResults=items;$('#streamTracks').innerHTML=items.map((t,i)=>`<div class="track remote-track" data-index="${i}"><div class="track-num">${i+1}</div><div class="thumb">${t.cover?`<img src="${escapeHTML(t.cover)}" alt="">`:'<svg class="ui-icon music-placeholder" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'}</div><div class="track-meta"><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.artist)} · Online</small></div><span class="duration">${fmt(t.duration)}</span><button class="row-play" title="Putar streaming" aria-label="Putar ${escapeHTML(t.name)}"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg></button></div>`).join('')||'<div class="empty">Tidak ada hasil streaming untuk kata kunci ini.</div>';bindRemoteRows()}
+async function runSearch(query){const request=++searchRequest;if(!query){$('#streamTracks').innerHTML='<div class="empty">Cari lagu untuk menemukan musik online.</div>';$('#streamStatus').textContent='Ketik untuk mencari lagu';return}$('#streamStatus').textContent='Mencari...';$('#streamTracks').innerHTML='<div class="empty">Sedang mencari musik online...</div>';try{const results=await searchRemote(query);if(request!==searchRequest)return;renderRemoteResults(results);$('#streamStatus').textContent=results.length+' hasil ditemukan'}catch(err){if(request!==searchRequest)return;$('#streamTracks').innerHTML='<div class="empty">Pencarian streaming belum tersedia. Sumber publik mungkin sedang offline atau memblokir koneksi. Coba lagi nanti.</div>';$('#streamStatus').textContent='Sumber tidak merespons'}}
+$('#globalSearch').oninput=e=>{showPage('search');clearTimeout(searchTimer);const q=e.target.value.trim();if(q.length<2){searchRequest++;$('#streamTracks').innerHTML='<div class="empty">Ketik minimal 2 karakter untuk mencari musik online.</div>';$('#streamStatus').textContent='Menunggu pencarian';return}searchTimer=setTimeout(()=>runSearch(q),420)};
+$('#sortBtn').onclick=()=>{sortNewest=!sortNewest;$('#sortBtn').textContent='Urutkan: '+(sortNewest?'terbaru':'nama A–Z');render()};
+let modalMode='playlist';$('#newPlaylist').onclick=()=>{modalMode='playlist';$('#modalTitle').textContent='Playlist baru';$('#modalText').textContent='Beri nama playlist kamu.';$('#modalInput').value='';$('#modal').classList.add('open');$('#modalInput').focus()};
+$('#modalCancel').onclick=()=>$('#modal').classList.remove('open');$('#modalSave').onclick=()=>{const name=$('#modalInput').value.trim();if(!name)return toast('Nama tidak boleh kosong');playlists.push({id:crypto.randomUUID(),name,ids:[]});save();renderPlaylists();$('#modal').classList.remove('open');toast('Playlist dibuat')};
+function showPlaylist(id){const p=playlists.find(x=>x.id===id);if(!p)return;activePlaylist=id;const list=p.ids.map(id=>tracks.find(t=>t.id===id)).filter(Boolean);$('#playlistDetail').innerHTML=`<div class="section-head"><h2>${escapeHTML(p.name)}</h2><button class="subtle" id="addToPlaylist"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Tambah lagu aktif</button></div><div class="track-list" id="playlistTracks">${list.map(trackRow).join('')||'<div class="empty">Playlist kosong. Putar lagu lalu tambahkan ke playlist.</div>'}</div>`;bindRows('#playlistTracks');$('#addToPlaylist').onclick=()=>{if(!currentTrack)return toast('Putar lagu terlebih dahulu');let saved=tracks.find(t=>t.id===currentTrack.id);if(!saved){saved={id:currentTrack.videoId||crypto.randomUUID(),videoId:currentTrack.videoId||null,name:currentTrack.name||currentTrack.title,artist:currentTrack.artist||currentTrack.uploader,duration:currentTrack.duration||0,favorite:false,added:Date.now(),plays:0,cover:currentTrack.cover||null,remote:true};tracks.unshift(saved);currentTrack.id=saved.id;save();render()}if(!p.ids.includes(saved.id))p.ids.push(saved.id);save();showPlaylist(id);renderPlaylists();toast('Lagu ditambahkan')}}
+$('#fetchLyrics').onclick=async()=>{if(!currentTrack)return toast('Putar lagu terlebih dahulu');const t={name:currentTrack.name||currentTrack.title,artist:currentTrack.artist||currentTrack.uploader};$('#lyricsBox').textContent='Mencari lirik...';try{const u='/api/lyrics?'+new URLSearchParams({track_name:t.name,artist_name:t.artist||''});const r=await fetch(u);const d=await r.json();if(!r.ok)throw new Error(d.error||'Lirik tidak ditemukan');lyricsText=d.syncedLyrics||d.plainLyrics||'Lirik tidak tersedia.';$('#lyricsBox').textContent=lyricsText;toast('Lirik ditemukan')}catch(e){$('#lyricsBox').textContent=e.message||'Lirik tidak ditemukan. Coba lagi nanti.'}};
+function applyTheme(mode){
+  const light=mode==='light';
+  document.body.classList.toggle('light',light);
+  document.documentElement.style.colorScheme=light?'light':'dark';
+  $('#themeBtn').innerHTML=light
+    ? '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+    : '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.8 8.8 0 1 0 20.5 15.2Z"/></svg>';
+  try{localStorage.setItem('chord-theme',mode)}catch(e){}
+}
+applyTheme(localStorage.getItem('chord-theme')||'dark');
+$('#themeBtn').onclick=()=>applyTheme(document.body.classList.contains('light')?'dark':'light');;
+render();
+</script>
+</body>
+</html>
